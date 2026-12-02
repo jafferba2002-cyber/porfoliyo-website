@@ -62,6 +62,53 @@ This website includes:
 - Contact information
 - Interactive design elements
 
+## 🌳 Git History (Project Timeline)
+
+```mermaid
+gitGraph
+   commit id: "048db4c: my portfoliyo" tag: "v1.0 (Nov 2025)"
+   branch github-web
+   checkout github-web
+   commit id: "fe386d3: static.yml (Pages)"
+   commit id: "605c21f: README.md"
+   checkout main
+   commit id: "726c83d: Formspree added"
+   merge github-web id: "cb07498: Merge"
+   commit id: "889ab2d: footer + bug fixes"
+   commit id: "35742e7: new colour palette"
+   commit id: "64bcf80: cloud-dancer colour"
+   commit id: "b85a678: styles.css separated" tag: "v2.0 (Mar 2026)"
+   commit id: "eeb70d0: video background"
+   commit id: "b10524a: downloadable resume"
+   commit id: "8748f95: ROJA TRADERS experience"
+   commit id: "8d712a7: contact form validation"
+   commit id: "02e3201: reCAPTCHA removed"
+   commit id: "34a0e04: webzio footer credit"
+   commit id: "80bb524: neumorphism + chatbot" tag: "v3.0 (Nov 2026)"
+   commit id: "b0223a6: chat error handling"
+   commit id: "b1841bd: Jaffer's Assistant (voice)"
+```
+
+## ⚙️ How the Site Works & Deploys
+
+```mermaid
+flowchart LR
+    Dev["👨‍💻 Local edits"] -->|git push| GH["GitHub repo<br/>main branch"]
+    GH -->|GitHub Actions<br/>static.yml| Pages["🌐 GitHub Pages"]
+    GH -->|netlify.toml| Netlify["🌐 Netlify"]
+    Netlify --> Fn["netlify/functions/chat.mjs<br/>AI chatbot API"]
+
+    subgraph Site["Website files"]
+        HTML["index.html"]
+        CSS["styles.css"]
+        Media["mypic.jpg · videobacground.webm"]
+        PDF["jafferresume2026.pdf"]
+    end
+    Pages --- Site
+    Netlify --- Site
+    HTML -->|chat requests| Fn
+```
+
 ## 📄 License
 
 © 2025 J. Jaffer Sadiq. All rights reserved [attached_file:1].
