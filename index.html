@@ -468,7 +468,12 @@
 
                     <h2 class="text-2xl font-bold mb-6 text-gray-800">Send a Message</h2>
 
-                    <form id="contactForm" action="https://formspree.io/f/mzzydyyo" method="POST" novalidate>
+                    <form id="contactForm" name="contact" method="POST" action="/"
+                        data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                        <input type="hidden" name="form-name" value="contact">
+                        <p class="hidden">
+                            <label>Don't fill this out: <input name="bot-field"></label>
+                        </p>
                         <div class="mb-4">
                             <label class="block text-sm font-medium text-gray-800 mb-1" for="name">Your Name</label>
                             <input type="text" id="name" name="name"
@@ -495,6 +500,7 @@
                             class="w-full bg-secondary text-white font-bold py-3 rounded-lg hover:bg-red-700 neu-btn">
                             Send Message
                         </button>
+                        <p id="form-status" class="mt-4 text-sm text-center hidden" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>

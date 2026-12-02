@@ -95,5 +95,33 @@ contactForm.addEventListener('submit', function (event) {
 
     clearEmailError();
     emailInput.setCustomValidity('');
-    contactForm.submit();
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const status = document.getElementById('form-status');
+    const originalLabel = submitBtn.textContent;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    status.classList.add('hidden');
+
+    // Netlify Forms: POST url-encoded data (including the hidden form-name field) to the site root
+    fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(contactForm)).toString()
+    })
+        .then((res) => {
+            if (!res.ok) throw new Error('Form submission failed: ' + res.status);
+            contactForm.reset();
+            status.textContent = 'Thank you! Your message has been sent.';
+            status.className = 'mt-4 text-sm text-center text-green-700';
+        })
+        .catch(() => {
+            status.textContent = 'Sorry, something went wrong. Please try again later.';
+            status.className = 'mt-4 text-sm text-center text-red-600';
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+        });
 });
